@@ -1,9 +1,19 @@
 {
   "name": "@webrag/core",
   "version": "0.1.0",
-  "description": "Zero-dependency browser & Node retrieval core for webrag (BM25 hybrid, quantized vector math, intent classifier head, Cache API/IndexedDB store).",
+  "description": "Zero-dependency browser & Node retrieval core for webrag (BM25+ hybrid, quantized vector math, intent classifier head, Cache API/IndexedDB store).",
   "license": "MIT",
+  "author": "Hrushikesh Pokala <83677453+hrushiph@users.noreply.github.com>",
+  "homepage": "https://hrushiph.github.io/webrag",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrushiph/webrag.git",
+    "directory": "packages/core"
+  },
+  "bugs": { "url": "https://github.com/hrushiph/webrag/issues" },
+  "keywords": ["rag", "bm25", "vector-search", "quantization", "int8", "browser-ai", "zero-dependencies"],
   "type": "module",
+  "engines": { "node": ">=20.0.0" },
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,8 +24,7 @@
       "require": "./dist/index.cjs"
     }
   },
-  "files": ["dist"],
-  "scripts": {
-    "build": "tsup"
-  }
+  "files": ["dist", "README.md", "LICENSE"],
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": { "build": "tsup" }
 }

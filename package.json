@@ -10,7 +10,8 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "build": "npm run build --workspace=@webrag/core && npm run build --workspace=@webrag/runtime-static && npm run build --workspace=@webrag/pipeline && npm run build --workspace=@webrag/agent-kit && npm run build --workspace=@webrag/cli && npm run build --workspace=@webrag/widget",
+    "build": "npm run build --workspace=@webrag/core && npm run build --workspace=@webrag/runtime-static && npm run build --workspace=@webrag/pipeline && npm run build --workspace=@webrag/agent-kit && npm run build --workspace=@webrag/cli && npm run build --workspace=webrag && npm run build --workspace=@webrag/widget",
+    "pack:dry": "for p in @webrag/core @webrag/runtime-static @webrag/agent-kit @webrag/widget @webrag/pipeline @webrag/cli webrag; do npm pack --dry-run --workspace=\"$p\"; done",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
     "bench": "tsx bench/run-bench.ts",

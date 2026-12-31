@@ -1,0 +1,33 @@
+name: Release to npm
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+      - run: npm audit --omit=dev --audit-level=high
+      - name: Publish workspaces in topological order with provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for pkg in @webrag/core @webrag/runtime-static @webrag/agent-kit @webrag/widget @webrag/pipeline @webrag/cli webrag; do
+            echo "Publishing $pkg..."
+            npm publish --workspace="$pkg" --access public --provenance
+          done
