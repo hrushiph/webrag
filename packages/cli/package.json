@@ -1,20 +1,30 @@
 {
   "name": "@webrag/cli",
   "version": "0.1.0",
-  "description": "Buyer-friendly CLI for webrag (init, inspect, build, eval, query, agent-init, export-sft) with structured --json output.",
+  "description": "Buyer-friendly CLI for webrag (init, inspect, build, eval, query, agent-init) with structured --json output.",
   "license": "MIT",
-  "type": "module",
-  "bin": {
-    "webrag": "./dist/cli.js"
+  "author": "Hrushikesh Pokala <83677453+hrushiph@users.noreply.github.com>",
+  "homepage": "https://hrushiph.github.io/webrag",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrushiph/webrag.git",
+    "directory": "packages/cli"
   },
-  "files": ["dist"],
+  "bugs": { "url": "https://github.com/hrushiph/webrag/issues" },
+  "keywords": ["rag", "cli", "browser-ai", "static-embeddings", "model-card"],
+  "type": "module",
+  "engines": { "node": ">=20.0.0" },
+  "bin": { "webrag": "./dist/cli.js" },
+  "exports": {
+    "./cli": "./dist/cli.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
   "dependencies": {
     "@webrag/agent-kit": "0.1.0",
     "@webrag/core": "0.1.0",
     "@webrag/pipeline": "0.1.0",
     "@webrag/runtime-static": "0.1.0"
   },
-  "scripts": {
-    "build": "tsup"
-  }
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": { "build": "tsup" }
 }

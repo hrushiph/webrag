@@ -3,7 +3,17 @@
   "version": "0.1.0",
   "description": "ML 101 data preparation, classification, split hygiene, calibration, and Model Card build pipeline for webrag (PDF, HTML, JS/JSON, Markdown).",
   "license": "MIT",
+  "author": "Hrushikesh Pokala <83677453+hrushiph@users.noreply.github.com>",
+  "homepage": "https://hrushiph.github.io/webrag",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrushiph/webrag.git",
+    "directory": "packages/pipeline"
+  },
+  "bugs": { "url": "https://github.com/hrushiph/webrag/issues" },
+  "keywords": ["rag", "pdf", "chunking", "pii-scan", "evaluation", "calibration", "model-card"],
   "type": "module",
+  "engines": { "node": ">=20.0.0" },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -13,14 +23,13 @@
       "import": "./dist/index.js"
     }
   },
-  "files": ["dist"],
+  "files": ["dist", "README.md", "LICENSE"],
   "dependencies": {
     "@webrag/core": "0.1.0",
     "@webrag/runtime-static": "0.1.0",
-    "cheerio": "^1.2.0",
+    "node-html-parser": "^9.1.0",
     "unpdf": "1.4.0"
   },
-  "scripts": {
-    "build": "tsup"
-  }
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": { "build": "tsup" }
 }

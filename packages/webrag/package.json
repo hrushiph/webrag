@@ -1,0 +1,51 @@
+{
+  "name": "webrag",
+  "version": "0.1.0",
+  "description": "Turn PDFs, HTML, Markdown, JSON, and app data into verified <= 10 MB zero-backend browser-local RAG assistants (umbrella CLI).",
+  "license": "MIT",
+  "author": "Hrushikesh Pokala <83677453+hrushiph@users.noreply.github.com>",
+  "homepage": "https://hrushiph.github.io/webrag",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrushiph/webrag.git",
+    "directory": "packages/webrag"
+  },
+  "bugs": {
+    "url": "https://github.com/hrushiph/webrag/issues"
+  },
+  "keywords": [
+    "rag",
+    "browser-ai",
+    "local-ai",
+    "static-embeddings",
+    "model2vec",
+    "bm25",
+    "faq",
+    "search",
+    "zero-backend",
+    "cli",
+    "agent-kit"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "webrag": "./bin/webrag.js"
+  },
+  "files": [
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@webrag/cli": "0.1.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node -e \"console.log('webrag umbrella package ready')\""
+  }
+}

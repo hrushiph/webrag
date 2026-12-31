@@ -1,9 +1,19 @@
 {
   "name": "@webrag/widget",
   "version": "0.1.0",
-  "description": "Framework-agnostic Shadow DOM <webrag-widget> Web Component and drop-in script bundle.",
+  "description": "Framework-agnostic Shadow DOM <webrag-widget> Web Component and minified drop-in script bundle featuring the animated Event-Horizon Eclipse icon.",
   "license": "MIT",
+  "author": "Hrushikesh Pokala <83677453+hrushiph@users.noreply.github.com>",
+  "homepage": "https://hrushiph.github.io/webrag",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrushiph/webrag.git",
+    "directory": "packages/widget"
+  },
+  "bugs": { "url": "https://github.com/hrushiph/webrag/issues" },
+  "keywords": ["web-component", "shadow-dom", "rag", "faq-widget", "browser-ai", "zero-backend"],
   "type": "module",
+  "engines": { "node": ">=20.0.0" },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -14,12 +24,11 @@
     },
     "./iife": "./dist/widget.global.js"
   },
-  "files": ["dist"],
+  "files": ["dist", "README.md", "LICENSE"],
   "devDependencies": {
     "@webrag/core": "0.1.0",
     "@webrag/runtime-static": "0.1.0"
   },
-  "scripts": {
-    "build": "tsup"
-  }
+  "publishConfig": { "access": "public", "provenance": true },
+  "scripts": { "build": "tsup" }
 }

@@ -1,19 +1,19 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
-import * as cheerio from 'cheerio';
+import { parse, type HTMLElement } from 'node-html-parser';
 import type { RawDocument } from '@webrag/core';
 
 export async function ingestHtml(filePath: string, baseUrl = ''): Promise<RawDocument> {
   const html = await readFile(filePath, 'utf8');
-  const $ = cheerio.load(html);
+  const doc = parse(html, { comment: false });
   const warnings: string[] = [];
   const blocks: RawDocument['blocks'] = [];
-  const title = $('title').first().text().trim() || path.basename(filePath);
+  const title = doc.querySelector('title')?.text.trim() || path.basename(filePath);
 
   // 1. Extract structured JSON-LD FAQPage schema if present (gold-standard FAQ source!)
-  $('script[type="application/ld+json"]').each((_, el) => {
+  for (const scriptEl of doc.querySelectorAll('script[type="application/ld+json"]')) {
     try {
-      const parsed = JSON.parse($(el).text()) as Record<string, unknown> | Array<Record<string, unknown>>;
+      const parsed = JSON.parse(scriptEl.text) as Record<string, unknown> | Array<Record<string, unknown>>;
       const items = Array.isArray(parsed) ? parsed : [parsed];
       for (const item of items) {
         if (item['@type'] === 'FAQPage' && Array.isArray(item.mainEntity)) {
@@ -35,10 +35,10 @@ export async function ingestHtml(filePath: string, baseUrl = ''): Promise<RawDoc
     } catch {
       warnings.push('Failed to parse a JSON-LD <script> block.');
     }
-  });
+  }
 
   // 2. Meta description
-  const metaDesc = $('meta[name="description"]').attr('content')?.trim();
+  const metaDesc = doc.querySelector('meta[name="description"]')?.getAttribute('content')?.trim();
   if (metaDesc && metaDesc.length >= 25) {
     blocks.push({
       text: metaDesc,
@@ -49,9 +49,13 @@ export async function ingestHtml(filePath: string, baseUrl = ''): Promise<RawDoc
   }
 
   // 3. Remove non-content elements
-  $('script, style, noscript, svg, template, iframe, nav, footer, .cookie-banner, [aria-hidden="true"]').remove();
+  for (const el of doc.querySelectorAll('script, style, noscript, svg, template, iframe, nav, footer, .cookie-banner, [aria-hidden="true"]')) {
+    el.remove();
+  }
 
-  const root = $('main').first().length ? $('main').first() : $('article').first().length ? $('article').first() : $('body');
+  const root: HTMLElement | null =
+    doc.querySelector('main') ?? doc.querySelector('article') ?? doc.querySelector('body') ?? doc;
+
   let currentHeading = title;
   let currentAnchor = '';
   let sectionLines: string[] = [];
@@ -68,29 +72,27 @@ export async function ingestHtml(filePath: string, baseUrl = ''): Promise<RawDoc
     });
   };
 
-  root.find('section, h1, h2, h3, h4, p, li, dt, dd, tr').each((_, el) => {
-    const tag = (el as { tagName?: string }).tagName?.toLowerCase() ?? '';
-    const $el = $(el);
+  for (const el of root.querySelectorAll('section, h1, h2, h3, h4, p, li, dt, dd, tr')) {
+    const tag = (el.tagName || '').toLowerCase();
     if (tag === 'section') {
-      const id = $el.attr('id');
+      const id = el.getAttribute('id');
       if (id) {
         flush();
         currentAnchor = id;
       }
-      return;
+      continue;
     }
-    const text = $el.text().replace(/\s+/g, ' ').trim();
-    if (!text) return;
+    const text = el.text.replace(/\s+/g, ' ').trim();
+    if (!text) continue;
     if (tag === 'h1' || tag === 'h2' || tag === 'h3' || tag === 'h4') {
       flush();
       currentHeading = text;
-      const id = $el.attr('id') || $el.closest('section[id]').attr('id');
+      const id = el.getAttribute('id') || el.closest('section[id]')?.getAttribute('id');
       if (id) currentAnchor = id;
     } else if (tag === 'tr') {
-      const cells = $el
-        .find('th, td')
-        .map((__, c) => $(c).text().replace(/\s+/g, ' ').trim())
-        .get()
+      const cells = el
+        .querySelectorAll('th, td')
+        .map((c) => c.text.replace(/\s+/g, ' ').trim())
         .filter(Boolean);
       if (cells.length >= 2) {
         blocks.push({
@@ -102,11 +104,10 @@ export async function ingestHtml(filePath: string, baseUrl = ''): Promise<RawDoc
         });
       }
     } else if (tag === 'p' || tag === 'li' || tag === 'dt' || tag === 'dd') {
-      // Skip nested li/p inside already-captured elements? cheerio visits both so only take leaf text
-      if (tag === 'p' && $el.find('li').length > 0) return;
+      if (tag === 'p' && el.querySelector('li')) continue;
       sectionLines.push(tag === 'li' ? `- ${text}` : text);
     }
-  });
+  }
   flush();
 
   const totalTextLen = blocks.reduce((s, b) => s + b.text.length, 0);

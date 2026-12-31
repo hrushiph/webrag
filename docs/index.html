@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>webrag — Sub-10 MB Zero-Backend Browser RAG & ML 101 Pipeline</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23fff'%3Ew%3C/text%3E%3Ccircle cx='24' cy='23' r='2.5' fill='%23ff7a59'/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive documentation, benchmarks, hybrid gating simulator, competitive landscape, and technical paper for webrag." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top">webrag<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#pipeline">Pipeline</a>
+      <a href="#budget">Budget Calc</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="#simulator">Hybrid Sim</a>
+      <a href="#landscape">Landscape</a>
+      <a href="#docs">Docs &amp; Paper</a>
+      <button class="btn-ghost" id="theme-toggle" type="button" aria-label="Toggle color theme">☀ / ☾</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Open Source · MIT · Zero Backend · ≤ 10 MB</p>
+        <h1>Turn PDFs &amp; apps into <em>sub-10 MB</em> browser-local RAG.</h1>
+        <p class="lead">
+          <code>webrag</code> pairs pure-TypeScript Model2Vec static embeddings, BM25+ typo recovery, an ML/RAG 101 data hygiene pipeline, automated anti-leakage quality gates, a portable <code>@webrag/agent-kit</code>, and a 41 KB Shadow DOM assistant widget — with zero WASM, zero COOP/COEP headers, and zero API bills.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#simulator">Try Hybrid Simulator →</a>
+          <a class="btn-ghost" href="https://hrushiph.web.app" target="_blank" rel="noopener">Live Portfolio Demo ↗</a>
+          <a class="btn-ghost" href="./PAPER.md">Read Full Paper</a>
+          <a class="btn-ghost" href="./GUIDE.md">Full Guide</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <p class="eyebrow">Measured Production Metrics</p>
+        <div class="kpi-grid">
+          <div class="kpi accent"><b>0.80 MB</b><span>Min pruned <code>potion-2M</code> raw</span></div>
+          <div class="kpi accent"><b>0.0%</b><span>OOD false-accept rate (both datasets)</span></div>
+          <div class="kpi"><b>1.6 ms</b><span>Live Chrome query latency</span></div>
+          <div class="kpi"><b>0.999990</b><span><code>fp32</code> vs <code>int8</code> cosine parity</span></div>
+          <div class="kpi"><b>3.23 MB</b><span>Portfolio <code>potion-8M</code> pruned</span></div>
+          <div class="kpi"><b>0</b><span>Server calls / API keys needed</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline">
+      <p class="eyebrow">Interactive Architecture</p>
+      <h2 class="sec-title">The 9-Stage ML/RAG 101 Pipeline</h2>
+      <p class="sec-sub">Click any stage below to inspect its inputs, outputs, standard ML safeguard, failure modes caught, and build artifact.</p>
+      <div class="stage-strip" id="stage-strip" role="tablist" aria-label="Pipeline stages"></div>
+      <div class="card stage-detail" id="stage-detail" aria-live="polite"></div>
+    </section>
+
+    <section id="budget">
+      <p class="eyebrow">Interactive Footprint Estimator</p>
+      <h2 class="sec-title">Bundle Size &amp; Chrome Storage Calculator</h2>
+      <p class="sec-sub">Compare your <code>webrag</code> configuration against <code>window.localStorage</code> (5 MB UTF-16 cap), our 10 MB product budget, and typical neural browser runtimes.</p>
+      <div class="card two-col">
+        <div>
+          <div class="control">
+            <label for="calc-model">Static Embedding Model</label>
+            <select id="calc-model">
+              <option value="none">BM25-only (no model weights)</option>
+              <option value="2m">potion-base-2M (64 dims)</option>
+              <option value="8m" selected>potion-base-8M (256 dims)</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="calc-quant">Quantization Format</label>
+            <select id="calc-quant">
+              <option value="int8" selected>int8 (per-row symmetric + f32 scale)</option>
+              <option value="fp16">fp16 (half precision)</option>
+              <option value="fp32">fp32 (full precision)</option>
+            </select>
+          </div>
+          <div class="control">
+            <label for="calc-vocab">Pruned Vocabulary Size <b id="calc-vocab-val">12,000</b></label>
+            <input id="calc-vocab" type="range" min="4000" max="29528" step="500" value="12000" />
+          </div>
+          <div class="control">
+            <label for="calc-faqs">Active FAQ / Chunk Records <b id="calc-faqs-val">50</b></label>
+            <input id="calc-faqs" type="range" min="10" max="500" step="10" value="50" />
+          </div>
+          <div class="control">
+            <label for="calc-para">Indexed Entries per Record (Q + body + paraphrases) <b id="calc-para-val">4</b></label>
+            <input id="calc-para" type="range" min="1" max="8" step="1" value="4" />
+          </div>
+        </div>
+        <div>
+          <div id="budget-bars"></div>
+          <div class="budget-verdict ok" id="budget-verdict"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks">
+      <p class="eyebrow">Reproducible Evaluation</p>
+      <h2 class="sec-title">Real Held-Out Benchmarks</h2>
+      <p class="sec-sub">Zero cross-split leakage, zero PII flags. Compare size, retrieval recall, precision, and out-of-domain abstention across every tested variant.</p>
+      <div class="tabs" id="bench-dataset-tabs">
+        <button class="tab-btn active" data-ds="portfolio" type="button">Portfolio (<code>content.js</code>, 31 records)</button>
+        <button class="tab-btn" data-ds="pdf" type="button">Implementation Plan PDF (23 records)</button>
+      </div>
+      <div class="tabs" id="bench-metric-tabs">
+        <button class="tab-btn active" data-metric="size" type="button">Payload Size (MB)</button>
+        <button class="tab-btn" data-metric="quality" type="button">Recall@1 / Recall@3 / Prec@Thr</button>
+        <button class="tab-btn" data-metric="ood" type="button">OOD False-Accept Rate (lower is better)</button>
+      </div>
+      <div class="card">
+        <div id="bench-bars"></div>
+        <div class="table-wrap" style="margin-top: 18px;">
+          <table id="bench-table"></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulator">
+      <p class="eyebrow">Interactive Core Algorithm</p>
+      <h2 class="sec-title">Hybrid Fusion &amp; Margin-Gating Simulator</h2>
+      <p class="sec-sub">Runs the exact scoring and abstention logic from <code>packages/core/src/hybrid.ts</code>. Drag the sliders to see how synergy bonuses and margin gating stop confident wrong answers.</p>
+      <div class="card two-col">
+        <div>
+          <div class="control">
+            <label for="sim-dense">Top-1 Dense Cosine Score <b id="sim-dense-val">0.62</b></label>
+            <input id="sim-dense" type="range" min="0" max="1" step="0.01" value="0.62" />
+          </div>
+          <div class="control">
+            <label for="sim-bm25">Top-1 BM25+ Normalized Score <b id="sim-bm25-val">0.70</b></label>
+            <input id="sim-bm25" type="range" min="0" max="1" step="0.01" value="0.70" />
+          </div>
+          <div class="control">
+            <label for="sim-intent">Tier 2a Intent Class Prob <b id="sim-intent-val">0.75</b></label>
+            <input id="sim-intent" type="range" min="0" max="1" step="0.01" value="0.75" />
+          </div>
+          <div class="control">
+            <label for="sim-second">Runner-up (#2) Final Score <b id="sim-second-val">0.54</b></label>
+            <input id="sim-second" type="range" min="0" max="1" step="0.01" value="0.54" />
+          </div>
+          <div class="control">
+            <label for="sim-thr">Calibrated Threshold (&theta;) <b id="sim-thr-val">0.52</b></label>
+            <input id="sim-thr" type="range" min="0.2" max="0.85" step="0.01" value="0.52" />
+          </div>
+          <div class="control">
+            <label for="sim-margin">Calibrated Margin (&Delta;) <b id="sim-margin-val">0.04</b></label>
+            <input id="sim-margin" type="range" min="0" max="0.2" step="0.01" value="0.04" />
+          </div>
+          <div class="tabs" style="margin-top: 10px; margin-bottom: 0;">
+            <button class="tab-btn" data-preset="strong" type="button">Strong Match</button>
+            <button class="tab-btn" data-preset="tie" type="button">Ambiguous Tie</button>
+            <button class="tab-btn" data-preset="ood" type="button">OOD Negative</button>
+          </div>
+        </div>
+        <div class="decision-box" id="sim-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="landscape">
+      <p class="eyebrow">Honest Competitive Check</p>
+      <h2 class="sec-title">Similar Free &amp; Hosted Products</h2>
+      <p class="sec-sub">Filter the ecosystem to see where <code>webrag</code> overlaps (such as <code>mini-semantic-search</code> for Model2Vec-in-TS) and where the full 101 pipeline + agent-kit + widget combo stands alone.</p>
+      <div class="tabs" id="land-tabs">
+        <button class="tab-btn active" data-filter="all" type="button">All (11)</button>
+        <button class="tab-btn" data-filter="oss" type="button">Free / Open Source</button>
+        <button class="tab-btn" data-filter="zeroback" type="button">Zero Backend</button>
+        <button class="tab-btn" data-filter="static" type="button">Model2Vec / Static</button>
+        <button class="tab-btn" data-filter="hosted" type="button">Server / Hosted</button>
+      </div>
+      <div class="card table-wrap">
+        <table id="land-table"></table>
+      </div>
+    </section>
+
+    <section id="docs">
+      <p class="eyebrow">Documentation &amp; Technical Paper</p>
+      <h2 class="sec-title">Developer Guide &amp; Research Notes</h2>
+      <p class="sec-sub">Browse the essentials here or open the full Markdown files: <a href="./GUIDE.md">docs/GUIDE.md</a> and <a href="./PAPER.md">docs/PAPER.md</a>.</p>
+      <div class="card docs-grid">
+        <div class="docs-nav" id="docs-nav"></div>
+        <div class="docs-pane" id="docs-pane"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built with zero external frameworks · MIT License · <a href="https://github.com/hrushiph/webrag" target="_blank" rel="noopener">github.com/hrushiph/webrag</a> · Live Demo: <a href="https://hrushiph.web.app" target="_blank" rel="noopener">hrushiph.web.app</a>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

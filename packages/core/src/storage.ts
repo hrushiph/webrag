@@ -202,11 +202,10 @@ export class AssetStore {
     const resp = await fetch(url, { signal: options.signal });
     if (!resp.ok) throw new Error(`Failed to fetch ${url}: HTTP ${resp.status}`);
 
-    // Guard against SPA hosting rewrites (e.g., Firebase Hosting returning index.html with 200 OK!)
+    // Guard against SPA hosting rewrites (e.g., returning index.html with 200 OK).
+    // Some static hosts mislabel custom binary extensions (e.g. .wrm) as text/html on br-encoded GETs,
+    // so check the actual payload prefix rather than blindly trusting Content-Type alone.
     const contentType = resp.headers.get('content-type') ?? '';
-    if (contentType.includes('text/html')) {
-      throw new Error(`Expected binary asset at ${url}, but received text/html (check static hosting rewrite rules).`);
-    }
 
     const total = Number(resp.headers.get('content-length') ?? 0);
     let bytes: Uint8Array;
@@ -230,6 +229,13 @@ export class AssetStore {
     } else {
       bytes = new Uint8Array(await resp.arrayBuffer());
       options.onProgress?.(bytes.byteLength, bytes.byteLength);
+    }
+
+    const headText = new TextDecoder().decode(bytes.subarray(0, 64)).trimStart().toLowerCase();
+    if (headText.startsWith('<!doctype html') || headText.startsWith('<html')) {
+      throw new Error(
+        `Expected binary asset at ${url}, but received HTML payload (Content-Type: ${contentType || 'unknown'}). Check static hosting rewrite rules.`
+      );
     }
 
     if (options.expectedSha256) {

@@ -1,0 +1,24 @@
+name: Bug Report
+description: Report a bug in webrag packages, CLI, pipeline, or widget
+labels: [bug]
+body:
+  - type: input
+    id: package
+    attributes:
+      label: Affected package
+      placeholder: e.g. @webrag/core, @webrag/widget, webrag
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      placeholder: Node version, browser, config, and command output
+    validations:
+      required: true
