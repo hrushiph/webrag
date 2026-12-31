@@ -43,6 +43,12 @@ Evaluated on `Portfolio/src/content.js` (31 records, 15 in-domain + 4 OOD negati
 
 `fp32` vs unpacked `int8` cosine parity: **0.999990**. Minified browser `<webrag-widget>` IIFE bundle (includes `@webrag/core` + `@webrag/runtime-static`): **29.84 KB raw**.
 
+## Documentation & Paper
+
+- **Interactive Webpage & Calculators:** [`docs/index.html`](docs/index.html) (9-stage explorer, budget calculator, benchmark charts, hybrid gating simulator, competitive matrix)
+- **Full Technical Paper:** [`docs/PAPER.md`](docs/PAPER.md)
+- **Complete Developer Guide:** [`docs/GUIDE.md`](docs/GUIDE.md)
+
 ## Quickstart
 
 ```bash
