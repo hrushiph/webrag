@@ -182,7 +182,10 @@ webrag-widget {
     "headers": [
       {
         "source": "/webrag/*.@(wrm|wri)",
-        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+        "headers": [
+          { "key": "Content-Type", "value": "application/octet-stream" },
+          { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+        ]
       },
       {
         "source": "/webrag/manifest.json",
