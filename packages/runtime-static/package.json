@@ -1,0 +1,24 @@
+{
+  "name": "@webrag/runtime-static",
+  "version": "0.1.0",
+  "description": "Pure TypeScript static embedding runtime (Model2Vec / WordPiece) with int8 quantization, vocab pruning, and zero WASM.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@webrag/core": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsup"
+  }
+}

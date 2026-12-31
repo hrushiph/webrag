@@ -1,0 +1,20 @@
+{
+  "name": "@webrag/cli",
+  "version": "0.1.0",
+  "description": "Buyer-friendly CLI for webrag (init, inspect, build, eval, query, agent-init, export-sft) with structured --json output.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "webrag": "./dist/cli.js"
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@webrag/agent-kit": "0.1.0",
+    "@webrag/core": "0.1.0",
+    "@webrag/pipeline": "0.1.0",
+    "@webrag/runtime-static": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsup"
+  }
+}

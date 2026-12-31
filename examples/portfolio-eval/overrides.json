@@ -1,0 +1,135 @@
+[
+  {
+    "id": "proj-angular-migration-agents",
+    "recordClass": "project",
+    "topic": "projects",
+    "title": "Agentic Angular Modernization (Patent in Progress)",
+    "question": "Tell me about the Agentic Angular Modernization patent project",
+    "answer": "Agentic Angular Modernization (Patent in Progress, Patent Pending). Modular agentic workflows, custom skills, and prompt pipelines for automated frontend modernization to Angular Signals and Standalone APIs. Problem: Upgrading large frontend estates across complex component graphs requires deterministic, repeatable tooling beyond ad-hoc prompting. Solution: Designed a configurable framework of agentic skills, structured prompt workflows, and automated verification checks targeting modern Angular Signals and Standalone APIs — with a patent currently in progress. Tech stack: Angular Signals, Standalone APIs, Agentic Skills, Prompt Engineering, TypeScript. Featured at iJS New York 2026.",
+    "paraphrases": [
+      "patent pending project",
+      "patent filing in progress",
+      "angular modernization agentic skills",
+      "automated frontend migration patent"
+    ],
+    "entities": ["Angular Signals", "Standalone APIs", "Agentic Skills", "Prompt Engineering", "TypeScript", "Angular", "Patent", "iJS New York", "Hrushi"],
+    "keywords": ["agentic", "angular", "modernization", "patent", "pending", "filing", "skills", "prompt", "signals", "standalone"],
+    "qualityScore": 1,
+    "origin": "synthetic_agent",
+    "sourceRef": {
+      "sourcePath": "/Users/hrushi/Documents/Projects/Portfolio/src/content.js",
+      "kind": "js-module",
+      "section": "Agentic Angular Modernization",
+      "anchor": "projects",
+      "quote": "Agentic Angular Modernization (Patent in Progress, Patent Pending). Modular agentic workflows, custom skills, and prompt pipelines for automated frontend modern"
+    }
+  },
+  {
+    "id": "rec-b17665da",
+    "recordClass": "bio_or_fact",
+    "topic": "background",
+    "title": "Who is Hrushikesh Pokala (Hrushi)?",
+    "question": "Who is Hrushikesh Pokala and what does he do?",
+    "answer": "Hrushikesh Pokala (Hrushi) is a Senior Full-Stack & AI Solutions Architect at Equifax based in Missouri, USA, with 13+ years of software engineering experience across web platforms, cloud-native systems, and generative AI — including AG-UI generative UI systems, MCP-driven agentic platforms, and Cloud FinOps. In 2026 he gave 9 conference talks and 2 panel discussions coast-to-coast and served on the San Jose Hackathon advisory board.",
+    "paraphrases": [
+      "who is hrushi",
+      "tell me about hrushikesh pokala",
+      "about hrushi equifax architect",
+      "bio and current role"
+    ],
+    "entities": ["Hrushikesh Pokala", "Hrushi", "Equifax", "Missouri", "AG-UI", "MCP", "Cloud FinOps", "San Jose Hackathon"],
+    "keywords": ["hrushikesh", "pokala", "hrushi", "equifax", "architect", "senior", "full-stack", "experience", "missouri", "speaker"],
+    "qualityScore": 1,
+    "origin": "synthetic_agent",
+    "sourceRef": {
+      "sourcePath": "/Users/hrushi/Documents/Projects/Portfolio/src/content.js",
+      "kind": "js-module",
+      "section": "Who is Hrushikesh Pokala?",
+      "anchor": "about",
+      "quote": "Hrushikesh Pokala is a Senior Full-Stack & AI Solutions Architect at Equifax based in Missouri, USA."
+    }
+  },
+  {
+    "id": "rec-acec615d",
+    "recordClass": "bio_or_fact",
+    "topic": "background",
+    "title": "Core Skills & Tech Stack",
+    "question": "What are Hrushikesh Pokala's core skills and tech stack?",
+    "answer": "Hrushikesh Pokala's core technical skills and focus areas include: Generative AI, AG-UI (Agentic UI), MCP / Agents, Reinforcement Learning, Cloud FinOps, Angular, React, Java / Spring Boot, Kubernetes (GKE), and GCP.",
+    "paraphrases": [
+      "tech stack and expertise",
+      "languages frameworks and cloud skills",
+      "does he know react angular kubernetes gcp",
+      "technical capabilities"
+    ],
+    "entities": ["Generative AI", "AG-UI", "MCP", "Reinforcement Learning", "Cloud FinOps", "Angular", "React", "Java", "Spring Boot", "Kubernetes", "GKE", "GCP"],
+    "keywords": ["skills", "stack", "technologies", "generative", "angular", "react", "java", "kubernetes", "gcp", "finops"],
+    "qualityScore": 1,
+    "origin": "synthetic_agent",
+    "sourceRef": {
+      "sourcePath": "/Users/hrushi/Documents/Projects/Portfolio/src/content.js",
+      "kind": "js-module",
+      "section": "What are Hrushikesh Pokala's core skills and tech stack?",
+      "anchor": "about",
+      "quote": "Hrushikesh Pokala's core technical skills and focus areas include: Generative AI, AG-UI (Agentic UI), MCP / Agents, Reinforcement Learning, Cloud FinOps, Angula"
+    }
+  },
+  {
+    "id": "rec-6546a87e",
+    "recordClass": "contact",
+    "topic": "contact",
+    "title": "Contact & Social Links",
+    "question": "How can I contact or connect with Hrushikesh Pokala?",
+    "answer": "You can connect with Hrushikesh Pokala (Hrushi) on LinkedIn, Sessionize, or GitNation. He is based in Missouri, USA. (Direct email is not publicly listed yet; use LinkedIn for recruiting, collaborations, or speaking invitations.)",
+    "paraphrases": [
+      "how do i reach hrushi",
+      "linkedin sessionize gitnation links",
+      "invite to speak or collaborate",
+      "contact details"
+    ],
+    "entities": ["LinkedIn", "Sessionize", "GitNation", "Missouri", "Hrushi"],
+    "keywords": ["contact", "connect", "reach", "linkedin", "email", "speaking", "recruiting", "collaborate"],
+    "qualityScore": 0.98,
+    "origin": "synthetic_agent",
+    "sourceRef": {
+      "sourcePath": "/Users/hrushi/Documents/Projects/Portfolio/src/content.js",
+      "kind": "js-module",
+      "section": "How can I contact or connect with Hrushikesh Pokala?",
+      "anchor": "contact",
+      "quote": "You can reach Hrushikesh Pokala via LinkedIn: https://www.linkedin.com/in/hrushiph/, Sessionize: https://sessionize.com/hrushikesh-pokala, GitNation: https://gi"
+    },
+    "links": [
+      { "label": "LinkedIn", "url": "https://www.linkedin.com/in/hrushiph/" },
+      { "label": "Sessionize", "url": "https://sessionize.com/hrushikesh-pokala" },
+      { "label": "GitNation", "url": "https://gitnation.com/person/rishi_p" }
+    ]
+  },
+  {
+    "id": "talk-github-universe",
+    "recordClass": "event_talk",
+    "topic": "speaking",
+    "title": "GitHub Universe 2026: Agentic SDLC & MCP Orchestrator",
+    "question": "What was Hrushikesh's GitHub Universe 2026 talk about?",
+    "answer": "Hrushikesh Pokala spoke at GitHub Universe 2026 (Oct 28–29, 2026, Fort Mason Center, San Francisco, CA). Title: \"Agentic SDLC: MCP Orchestrator for Documentation\". It covers making architecture intelligible to AI agents with MCP: automated documentation loops, drift checks, and dev-environment provisioning from the IDE. Co-presented with Sumanth Mothkuri.",
+    "paraphrases": [
+      "github universe san francisco mcp session",
+      "agentic sdlc documentation drift checks",
+      "talk with sumanth mothkuri at github universe"
+    ],
+    "entities": ["GitHub Universe", "MCP", "Agentic SDLC", "San Francisco", "Sumanth Mothkuri", "Fort Mason"],
+    "keywords": ["github", "universe", "mcp", "orchestrator", "agentic", "sdlc", "documentation", "drift", "san", "francisco"],
+    "qualityScore": 1,
+    "origin": "synthetic_agent",
+    "sourceRef": {
+      "sourcePath": "/Users/hrushi/Documents/Projects/Portfolio/src/content.js",
+      "kind": "js-module",
+      "section": "GitHub Universe 2026: Agentic SDLC: MCP Orchestrator for Documentation",
+      "anchor": "speaking",
+      "quote": "Hrushikesh Pokala spoke at GitHub Universe 2026 (Oct 28–29, 2026, Fort Mason Center, San Francisco, CA)."
+    },
+    "links": [
+      { "label": "Speaker page", "url": "https://reg.githubuniverse.com/flow/github/universe26/attendee-portal/page/sessioncatalog?search=%22Hrushikesh%20Pokala%22" },
+      { "label": "Event page", "url": "https://reg.githubuniverse.com/flow/github/universe26/attendee-portal/page/speakers" }
+    ]
+  }
+]

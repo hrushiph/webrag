@@ -1,0 +1,24 @@
+{
+  "name": "@webrag/agent-kit",
+  "version": "0.1.0",
+  "description": "Portable SKILL.md, AGENTS.md, task prompts, and JSON Schemas so any AI agent harness can author, audit, and validate webrag datasets.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./SKILL.md": "./SKILL.md",
+    "./AGENTS.md": "./AGENTS.md",
+    "./schemas/*": "./schemas/*",
+    "./prompts/*": "./prompts/*"
+  },
+  "files": ["dist", "SKILL.md", "AGENTS.md", "schemas", "prompts"],
+  "scripts": {
+    "build": "tsup"
+  }
+}

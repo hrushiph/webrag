@@ -1,0 +1,25 @@
+{
+  "name": "@webrag/widget",
+  "version": "0.1.0",
+  "description": "Framework-agnostic Shadow DOM <webrag-widget> Web Component and drop-in script bundle.",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./iife": "./dist/widget.global.js"
+  },
+  "files": ["dist"],
+  "devDependencies": {
+    "@webrag/core": "0.1.0",
+    "@webrag/runtime-static": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsup"
+  }
+}

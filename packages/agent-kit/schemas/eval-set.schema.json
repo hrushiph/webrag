@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webrag.local/schemas/eval-set.schema.json",
+  "title": "webrag EvalQuery[]",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "query", "expectedId", "split", "origin"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "query": { "type": "string", "minLength": 2 },
+      "expectedId": { "type": ["string", "null"] },
+      "expectedClass": {
+        "enum": ["faq_qa", "policy", "procedure", "definition", "spec_table", "bio_or_fact", "event_talk", "project", "contact", "boilerplate_drop"]
+      },
+      "split": { "enum": ["val", "test"] },
+      "difficulty": { "enum": ["easy", "paraphrase", "typo", "exact_entity", "ood_negative", "ambiguous"] },
+      "origin": { "enum": ["extracted", "heuristic", "synthetic_agent", "human_verified"] }
+    }
+  }
+}

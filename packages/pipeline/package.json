@@ -1,0 +1,26 @@
+{
+  "name": "@webrag/pipeline",
+  "version": "0.1.0",
+  "description": "ML 101 data preparation, classification, split hygiene, calibration, and Model Card build pipeline for webrag (PDF, HTML, JS/JSON, Markdown).",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "dependencies": {
+    "@webrag/core": "0.1.0",
+    "@webrag/runtime-static": "0.1.0",
+    "cheerio": "^1.2.0",
+    "unpdf": "1.4.0"
+  },
+  "scripts": {
+    "build": "tsup"
+  }
+}

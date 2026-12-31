@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "paths": {
+      "@webrag/core": ["./packages/core/src/index.ts"],
+      "@webrag/runtime-static": ["./packages/runtime-static/src/index.ts"],
+      "@webrag/pipeline": ["./packages/pipeline/src/index.ts"],
+      "@webrag/agent-kit": ["./packages/agent-kit/src/index.ts"],
+      "@webrag/widget": ["./packages/widget/src/index.ts"]
+    }
+  },
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/test/**/*.ts",
+    "bench/**/*.ts"
+  ]
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.cache/
+*.tsbuildinfo
+.DS_Store
+artifacts/
+bench/out/
+examples/*/out/
+*.wrm
+*.wri

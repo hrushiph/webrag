@@ -1,0 +1,23 @@
+{
+  "name": "slm-faq-plan-pdf",
+  "outDir": "./out",
+  "sources": [
+    {
+      "path": "/Users/hrushi/Downloads/SLM_FAQ_Plugin_Implementation_Plan.pdf",
+      "kind": "pdf"
+    }
+  ],
+  "model": {
+    "id": "potion-base-2M",
+    "quant": "int8",
+    "pruneVocab": false
+  },
+  "evalSetPath": "./eval-set.json",
+  "trainClassifier": true,
+  "gates": {
+    "maxTotalBytes": 10485760,
+    "maxOodFalseAcceptRate": 0.15,
+    "minRecallAt3": 0.8,
+    "minPrecisionAtThreshold": 0.8
+  }
+}

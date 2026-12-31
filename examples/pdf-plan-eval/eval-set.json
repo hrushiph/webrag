@@ -1,0 +1,28 @@
+[
+  { "id": "d-v1", "query": "what is the target download size budget for the plugin?", "expectedId": "rec-2f5ca850", "expectedClass": "policy", "split": "val", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-v2", "query": "where are model weights stored on repeat visits?", "expectedId": "rec-5fbd67eb", "expectedClass": "procedure", "split": "val", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-v3", "query": "how does the inference layer choose between webgpu and cpu?", "expectedId": "rec-105ecd23", "expectedClass": "procedure", "split": "val", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-v4", "query": "why not ship a generative 0.5B model like qwen2 or phi-3?", "expectedId": "rec-58d21c58", "expectedClass": "procedure", "split": "val", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-v5", "query": "offline node script to embed faq entries into json", "expectedId": "rec-9975b5f1", "expectedClass": "policy", "split": "val", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-v6", "query": "what happens in milestone m1 spike?", "expectedId": "rec-c21e5a12", "expectedClass": "bio_or_fact", "split": "val", "difficulty": "exact_entity", "origin": "synthetic_agent" },
+  { "id": "d-v7", "query": "m3 cli markdown json index builder", "expectedId": "rec-0e194879", "expectedClass": "procedure", "split": "val", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-v8", "query": "risks of first-load jank and index drift", "expectedId": "rec-d9ee7275", "expectedClass": "policy", "split": "val", "difficulty": "exact_entity", "origin": "synthetic_agent" },
+  { "id": "d-v9", "query": "what precision and latency define success?", "expectedId": "rec-31f3efa0", "expectedClass": "spec_table", "split": "val", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-v10", "query": "how do I refund an enterprise annual invoice?", "expectedId": null, "split": "val", "difficulty": "ood_negative", "origin": "synthetic_agent" },
+  { "id": "d-v11", "query": "how to bake sourdough bread at home", "expectedId": null, "split": "val", "difficulty": "ood_negative", "origin": "synthetic_agent" },
+  { "id": "d-v12", "query": "what is the capital city of australia?", "expectedId": null, "split": "val", "difficulty": "ood_negative", "origin": "synthetic_agent" },
+
+  { "id": "d-t1", "query": "what are the four layers in the architecture?", "expectedId": "rec-53766e33", "expectedClass": "procedure", "split": "test", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-t2", "query": "how does cosine similarity decide fallback vs answer?", "expectedId": "rec-7569921a", "expectedClass": "spec_table", "split": "test", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-t3", "query": "script tag npm bundler headless integration modes", "expectedId": "rec-eae41509", "expectedClass": "bio_or_fact", "split": "test", "difficulty": "exact_entity", "origin": "synthetic_agent" },
+  { "id": "d-t4", "query": "caching strategy indexeddb vs cache api vs http cache", "expectedId": "rec-048b853e", "expectedClass": "procedure", "split": "test", "difficulty": "exact_entity", "origin": "synthetic_agent" },
+  { "id": "d-t5", "query": "m2 versioned storage loading milestone", "expectedId": "rec-991b62b2", "expectedClass": "bio_or_fact", "split": "test", "difficulty": "exact_entity", "origin": "synthetic_agent" },
+  { "id": "d-t6", "query": "esm umd typescript types skeleton milestone", "expectedId": "rec-f2bf7d74", "expectedClass": "bio_or_fact", "split": "test", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-t7", "query": "distillation multi-language and pro tier roadmap", "expectedId": "rec-a6050815", "expectedClass": "policy", "split": "test", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-t8", "query": "recommended tech stack tsup unbuild onnxruntime-node", "expectedId": "rec-6da6decb", "expectedClass": "policy", "split": "test", "difficulty": "exact_entity", "origin": "synthetic_agent" },
+  { "id": "d-t9", "query": "what is the very next concrete step to build?", "expectedId": "rec-b1b9dcb1", "expectedClass": "procedure", "split": "test", "difficulty": "paraphrase", "origin": "synthetic_agent" },
+  { "id": "d-t10", "query": "indxeddb storage caching fallback", "expectedId": "rec-5fbd67eb", "expectedClass": "procedure", "split": "test", "difficulty": "typo", "origin": "synthetic_agent" },
+  { "id": "d-t11", "query": "what is the sla uptime guarantee and pricing tier?", "expectedId": null, "split": "test", "difficulty": "ood_negative", "origin": "synthetic_agent" },
+  { "id": "d-t12", "query": "recommend a good sci-fi movie to watch tonight", "expectedId": null, "split": "test", "difficulty": "ood_negative", "origin": "synthetic_agent" },
+  { "id": "d-t13", "query": "how do I train a dog to sit and stay?", "expectedId": null, "split": "test", "difficulty": "ood_negative", "origin": "synthetic_agent" }
+]

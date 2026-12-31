@@ -1,0 +1,27 @@
+{
+  "name": "hrushi-portfolio",
+  "outDir": "./out",
+  "sources": [
+    {
+      "path": "/Users/hrushi/Documents/Projects/Portfolio/src/content.js",
+      "kind": "js-module",
+      "adapter": "portfolio"
+    }
+  ],
+  "model": {
+    "id": "potion-base-8M",
+    "quant": "int8",
+    "pruneVocab": true,
+    "minVocabExtra": 12000
+  },
+  "overridesPath": "./overrides.json",
+  "evalSetPath": "./eval-set.json",
+  "trainClassifier": true,
+  "fallbackUrl": "https://www.linkedin.com/in/hrushiph/",
+  "gates": {
+    "maxTotalBytes": 10485760,
+    "maxOodFalseAcceptRate": 0.15,
+    "minRecallAt3": 0.8,
+    "minPrecisionAtThreshold": 0.8
+  }
+}

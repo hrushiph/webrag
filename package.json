@@ -1,0 +1,26 @@
+{
+  "name": "webrag-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm run build --workspace=@webrag/core && npm run build --workspace=@webrag/runtime-static && npm run build --workspace=@webrag/pipeline && npm run build --workspace=@webrag/agent-kit && npm run build --workspace=@webrag/cli && npm run build --workspace=@webrag/widget",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.typecheck.json --noEmit",
+    "bench": "tsx bench/run-bench.ts",
+    "clean": "rm -rf packages/*/dist"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "tsup": "^8.5.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

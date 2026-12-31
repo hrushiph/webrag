@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webrag.local/schemas/config.schema.json",
+  "title": "webrag.config.json",
+  "type": "object",
+  "required": ["name", "outDir", "sources"],
+  "properties": {
+    "name": { "type": "string", "minLength": 1 },
+    "outDir": { "type": "string", "minLength": 1 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path"],
+        "properties": {
+          "path": { "type": "string" },
+          "kind": { "enum": ["pdf", "html", "js-module", "markdown", "json"] },
+          "adapter": { "enum": ["auto", "portfolio"] },
+          "baseUrl": { "type": "string" }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "required": ["id", "quant"],
+      "properties": {
+        "id": { "enum": ["potion-base-2M", "potion-base-8M"] },
+        "quant": { "enum": ["fp32", "fp16", "int8"] },
+        "pruneVocab": { "type": "boolean" },
+        "minVocabExtra": { "type": "integer", "minimum": 1000 }
+      }
+    },
+    "evalSetPath": { "type": "string" },
+    "overridesPath": { "type": "string" },
+    "trainClassifier": { "type": "boolean" },
+    "fallbackUrl": { "type": "string" },
+    "gates": {
+      "type": "object",
+      "properties": {
+        "maxTotalBytes": { "type": "integer" },
+        "maxOodFalseAcceptRate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "minRecallAt3": { "type": "number", "minimum": 0, "maximum": 1 },
+        "minPrecisionAtThreshold": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://webrag.local/schemas/records.schema.json",
+  "title": "webrag ClassifiedRecord[]",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "recordClass", "topic", "title", "question", "answer", "paraphrases", "entities", "keywords", "qualityScore", "origin", "sourceRef"],
+    "properties": {
+      "id": { "type": "string", "minLength": 1 },
+      "recordClass": {
+        "enum": ["faq_qa", "policy", "procedure", "definition", "spec_table", "bio_or_fact", "event_talk", "project", "contact", "boilerplate_drop"]
+      },
+      "topic": { "type": "string" },
+      "title": { "type": "string" },
+      "question": { "type": "string" },
+      "answer": { "type": "string" },
+      "paraphrases": { "type": "array", "items": { "type": "string" } },
+      "entities": { "type": "array", "items": { "type": "string" } },
+      "keywords": { "type": "array", "items": { "type": "string" } },
+      "qualityScore": { "type": "number", "minimum": 0, "maximum": 1 },
+      "origin": { "enum": ["extracted", "heuristic", "synthetic_agent", "human_verified"] },
+      "sourceRef": {
+        "type": "object",
+        "required": ["sourcePath", "kind"],
+        "properties": {
+          "sourcePath": { "type": "string" },
+          "kind": { "enum": ["pdf", "html", "js-module", "markdown", "json"] },
+          "page": { "type": "integer" },
+          "section": { "type": "string" },
+          "anchor": { "type": "string" },
+          "url": { "type": "string" },
+          "quote": { "type": "string" }
+        }
+      },
+      "dropped": { "type": "boolean" },
+      "dropReason": { "type": "string" }
+    }
+  }
+}
